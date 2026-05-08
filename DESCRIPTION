@@ -1,0 +1,31 @@
+Package: ssrTrial
+Type: Package
+Title: Sample Size Re-estimation for Clinical Trials
+Version: 0.1.0
+Authors@R: person(given = "Ming",family = "Yang", email = "yangpluszhu@sina.com", role = c("aut", "cre"))
+Description: A comprehensive R package for sample size re-estimation (SSR) in clinical trials.
+    Supports blinded and unblinded SSR methods for continuous, binary, survival,
+    count, ordinal, and longitudinal endpoints. Includes conditional power,
+    promising zone, combination tests, conditional error methods, and simulation
+    capabilities for regulatory submissions.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.3.2
+Depends: R (>= 4.0.0)
+Imports:
+    stats,
+    utils,
+    graphics,
+    grDevices,
+    MASS,
+    survival,
+    ggplot2 (>= 3.4.0)
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown,
+    mvtnorm,
+    future.apply
+VignetteBuilder: knitr
+Config/testthat/edition: 3

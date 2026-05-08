@@ -1,0 +1,394 @@
+---
+title: "ssrTrial 包使用手册"
+author: "Yang Ming"
+date: "2026-05-07"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: cosmo
+    df_print: kable
+vignette: >
+  %\VignetteIndexEntry{ssrTrial 使用手册}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 7,
+  fig.height = 5
+)
+library(ssrTrial)
+```
+
+# 1. 概述
+
+`ssrTrial`（Sample Size Re-estimation for Clinical Trials）是一个面向新药临床试验的 R 包，
+提供期中分析样本量重新估计（SSR）的完整解决方案。
+
+## 1.1 核心功能
+
+| 功能模块 | 说明 |
+|---------|------|
+| **试验设计** | 6种终点类型的初始样本量计算 |
+| **盲态SSR** | 不揭盲的方差/事件率/脱落率再估计 |
+| **非盲态SSR** | 条件把握度、Promising Zone、组合检验等 |
+| **模拟引擎** | I类错误和把握度的模拟验证 |
+| **报告输出** | 纯文本和HTML格式报告 |
+
+## 1.2 支持的终点类型
+
+- 连续型终点（血压、HbA1c、FEV1等）
+- 二分类终点（应答率、缓解率、治愈率等）
+- 生存/时间-事件终点（OS、PFS、DFS等）
+- 计数型终点（COPD加重次数、癫痫发作次数等）
+- 有序分类终点（mRS、Likert评分等）
+- 纵向/重复测量终点（多次HbA1c、ADAS-Cog等）
+
+# 2. 快速开始
+
+## 2.1 安装
+
+```r
+# 从源码安装
+devtools::install_local("ssrTrial")
+```
+
+## 2.2 基本工作流
+
+```r
+library(ssrTrial)
+
+# 第1步：创建试验设计
+design <- ssr_design_continuous(delta = 5, sigma = 12, power = 0.9)
+
+# 第2步：进行盲态样本量再估计
+result <- ssr_blinded_continuous(design, sigma_interim = 15)
+
+# 第3步：查看结果
+print(result)
+summary(result)
+
+# 第4步：绘制图形
+plot(result, type = "variance_sensitivity")
+
+# 第5步：生成报告
+ssr_report(result)
+ssr_report(result, format = "html", file = "report.html")
+```
+
+# 3. 连续型终点
+
+## 3.1 试验设计
+
+```r
+# 优效性设计
+design <- ssr_design_continuous(
+  delta = 5,            # 预期均值差
+  sigma = 12,           # 标准差
+  alpha = 0.025,        # 单侧显著性水平
+  power = 0.9,          # 把握度
+  two.sided = TRUE,     # 双侧检验
+  dropout_rate = 0.10   # 10%脱落率
+)
+design
+```
+
+## 3.2 盲态方差再估计
+
+```r
+# 中期发现标准差为15（大于设计的12）
+result <- ssr_blinded_continuous(
+  design,
+  sigma_interim = 15,    # 中期标准差估计
+  n_interim = 200        # 中期总样本量
+)
+result
+```
+
+输出示例：
+- 原始每组样本量：~150
+- 方差膨胀因子：1.56
+- 推荐每组样本量：~234
+- 决策：增加样本量
+
+## 3.3 非劣效设计
+
+```r
+design_ni <- ssr_design_continuous(
+  delta = 0,                    # 预期差值为0
+  sigma = 10,
+  hypothesis = "noninferiority",
+  margin = 2,                   # 非劣效界值
+  two.sided = FALSE,
+  power = 0.8
+)
+```
+
+# 4. 二分类终点
+
+## 4.1 试验设计
+
+```r
+design <- ssr_design_binary(
+  p_control = 0.70,        # 对照组治愈率70%
+  p_treatment = 0.82,      # 试验组治愈率82%
+  power = 0.9
+)
+```
+
+## 4.2 盲态总体事件率再估计
+
+```r
+# 中期总体治愈率为0.73（低于预期的0.76）
+result <- ssr_blinded_binary(
+  design,
+  p_overall_interim = 0.73,
+  n_interim = 300
+)
+result
+```
+
+## 4.3 条件把握度
+
+```r
+# 非盲态：中期每组150例，试验组115/150应答，对照组101/150应答
+# 先计算中期Z值
+p_t <- 115 / 150  # 0.767
+p_c <- 101 / 150  # 0.673
+p_pool <- (115 + 101) / 300
+se <- sqrt(p_pool * (1 - p_pool) * 2 / 150)
+z_int <- (p_t - p_c) / se
+
+cp_result <- ssr_conditional_power(
+  endpoint = "binary",
+  z_interim = z_int,
+  information_frac = 0.5,
+  alpha = 0.025
+)
+cp_result
+```
+
+# 5. 生存终点
+
+## 5.1 试验设计
+
+```r
+design <- ssr_design_survival(
+  hr = 0.75,                 # 风险比
+  median_control = 24,       # 对照组中位生存（月）
+  accrual_duration = 18,     # 入组期（月）
+  followup_duration = 12,    # 随访期（月）
+  power = 0.9
+)
+design
+# 输出：所需事件数、所需样本量等
+```
+
+## 5.2 盲态事件累积速度再估计
+
+```r
+result <- ssr_blinded_survival(
+  design,
+  events_observed = 120,      # 中期累计事件数
+  person_time_observed = 3000, # 总人月
+  n_interim = 300
+)
+result
+```
+
+## 5.3 条件把握度（生存终点）
+
+```r
+cp_surv <- ssr_conditional_power(
+  endpoint = "survival",
+  hr_interim = 0.80,           # 中期HR
+  d_interim = 150,             # 中期事件数
+  d_final = 400,               # 计划最终事件数
+  hr_future = 0.75,            # 假设未来HR等于设计值
+  alpha = 0.025
+)
+cp_surv
+```
+
+# 6. 计数型终点
+
+```r
+# Poisson 模型
+design <- ssr_design_count(
+  lambda_control = 1.2,      # 对照组1.2次/人年
+  lambda_treatment = 0.8,    # 试验组0.8次/人年
+  power = 0.9
+)
+
+# 负二项模型
+design_nb <- ssr_design_count(
+  lambda_control = 1.2,
+  lambda_treatment = 0.8,
+  model = "negative_binomial",
+  dispersion = 1.5,          # theta参数
+  power = 0.9
+)
+
+# 盲态再估计
+result <- ssr_blinded_count(
+  design,
+  total_events_interim = 200,
+  total_exposure_interim = 180
+)
+```
+
+# 7. 有序分类终点
+
+```r
+# mRS 评分（5个等级，越低越好）
+prob_c <- c(0.08, 0.18, 0.30, 0.27, 0.17)
+prob_t <- c(0.13, 0.24, 0.30, 0.22, 0.11)
+
+design <- ssr_design_ordinal(
+  prob_control = prob_c,
+  prob_treatment = prob_t,
+  power = 0.9,
+  nsim = 5000
+)
+```
+
+# 8. 纵向终点
+
+```r
+# ANCOVA 设计
+design_ancova <- ssr_design_longitudinal(
+  delta = 3, sigma = 6.5,
+  model = "ancova",
+  baseline_r2 = 0.3,
+  power = 0.9
+)
+
+# MMRM 设计
+design_mmrm <- ssr_design_longitudinal(
+  delta = 2.5, sigma = 7,
+  model = "mmrm",
+  n_visits = 4, correlation = 0.6,
+  dropout_rate = 0.15,
+  power = 0.9
+)
+```
+
+# 9. Promising Zone 设计
+
+```r
+# 基于条件把握度
+result_pz <- ssr_promising_zone(
+  cp = 0.45,           # 条件把握度45%
+  n_plan = 200,         # 原计划每组200例
+  n_max = 350,          # 最大每组350例
+  lower = 0.20,         # 无望区下界
+  upper = 0.80          # 有利区上界
+)
+result_pz
+
+# 绘制 Promising Zone 图
+plot(result_pz, type = "promising_zone")
+```
+
+# 10. 组合检验
+
+```r
+# 逆正态组合检验
+result_comb <- ssr_combination_test(
+  p1 = 0.08,             # 第一阶段 p 值
+  p2 = 0.01,             # 第二阶段 p 值
+  weights = c(sqrt(0.5), sqrt(0.5)),
+  alpha = 0.025
+)
+result_comb
+```
+
+# 11. 组序贯设计
+
+```r
+# O'Brien-Fleming 边界
+result_gs <- ssr_group_sequential(
+  information_times = c(0.5, 1.0),
+  alpha = 0.025,
+  spending_func = "obrien_fleming"
+)
+result_gs
+
+# 绘制边界图
+plot(result_gs, type = "bounds")
+```
+
+# 12. 模拟验证
+
+```r
+# 模拟 I 类错误和把握度
+scenarios <- list(
+  null = list(delta = 0, sigma = 12),
+  alternative = list(delta = 5, sigma = 12)
+)
+
+sim_result <- ssr_simulate(
+  endpoint = "continuous",
+  scenario = scenarios,
+  nsim = 5000,
+  seed = 12345,
+  alpha = 0.025
+)
+```
+
+# 13. 函数索引
+
+## 设计函数
+
+| 函数 | 终点类型 | 说明 |
+|------|---------|------|
+| `ssr_design_continuous()` | 连续型 | 计算连续终点样本量 |
+| `ssr_design_binary()` | 二分类 | 计算比例比较样本量 |
+| `ssr_design_survival()` | 生存 | 计算所需事件数和样本量 |
+| `ssr_design_count()` | 计数 | 计算所需暴露人年 |
+| `ssr_design_ordinal()` | 有序分类 | 模拟法估计样本量 |
+| `ssr_design_longitudinal()` | 纵向 | ANCOVA/MMRM样本量 |
+
+## 盲态SSR函数
+
+| 函数 | 说明 |
+|------|------|
+| `ssr_blinded_continuous()` | 盲态方差再估计 |
+| `ssr_blinded_binary()` | 盲态总体事件率再估计 |
+| `ssr_blinded_survival()` | 盲态事件累积速度再估计 |
+| `ssr_blinded_count()` | 盲态事件率和离散度再估计 |
+| `ssr_blinded_ordinal()` | 盲态等级分布再估计 |
+| `ssr_blinded_longitudinal()` | 盲态残差方差再估计 |
+
+## 非盲态SSR函数
+
+| 函数 | 说明 |
+|------|------|
+| `ssr_conditional_power()` | 条件把握度计算 |
+| `ssr_promising_zone()` | Promising Zone 决策 |
+| `ssr_combination_test()` | 逆正态/Fisher组合检验 |
+| `ssr_conditional_error()` | 条件错误率方法 |
+| `ssr_group_sequential()` | 组序贯设计边界 |
+
+## 输出函数
+
+| 函数 | 说明 |
+|------|------|
+| `print()` | 打印结果摘要 |
+| `summary()` | 详细报告 |
+| `plot()` | 图形输出 |
+| `ssr_report()` | 生成文本/HTML报告 |
+| `ssr_simulate()` | 操作特征模拟 |
+
+# 14. 注意事项
+
+1. **盲态SSR**通常不影响I类错误率，监管接受度较高
+2. **非盲态SSR**必须配合组合检验或条件错误率方法控制I类错误
+3. 所有调整规则应在方案或SAP中预先规定
+4. 应设置最大样本量限制
+5. 非盲态中期结果应由独立DMC处理
+6. 正式注册性试验需进行充分的模拟验证
