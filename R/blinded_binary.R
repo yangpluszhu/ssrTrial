@@ -18,6 +18,10 @@
 #'
 #' 注意：该方法假设原设计风险差仍然成立，无法识别真实疗效变化。
 #'
+#' @references
+#' Friede T, Kieser M. Sample size recalculation for binary data in internal
+#' pilot study designs. \emph{Pharm Stat}. 2004;3(4):269-279.
+#'
 #' @return \code{ssr_result} 对象。
 #'
 #' @examples

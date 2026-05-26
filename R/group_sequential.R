@@ -1,7 +1,7 @@
 #' @title 组序贯设计边界
 #' @description 计算组序贯设计的疗效和无效性边界，支持常用的 alpha spending 函数。
 #'
-#' @param information_times 信息时间向量，如 \code{c(0.5, 1.0)} 表示一次期中分析（50%信息时）和最终分析。
+#' @param information_times 信息时间向量，如 \code{c(0.5, 1.0)} 表示一次期中分析（50\%信息时）和最终分析。
 #' @param alpha 整体显著性水平（单侧），默认 0.025。
 #' @param spending_func alpha spending 函数：
 #'   \describe{
@@ -24,10 +24,21 @@
 #' - Pocock: \eqn{\alpha^*(t) = \alpha \times \ln(1 + (e-1) \times t)}
 #' - Hwang-Shih-DeCani: \eqn{\alpha^*(t) = \alpha \times (1 - e^{-\gamma t}) / (1 - e^{-\gamma})}
 #'
+#' @references
+#' Lan KKG, DeMets DL. Discrete sequential boundaries for clinical trials.
+#' \emph{Biometrika}. 1983;70(3):659-663.
+#'
+#' O'Brien PC, Fleming TR. A multiple testing procedure for clinical trials.
+#' \emph{Biometrics}. 1979;35(3):549-556.
+#'
+#' Hwang IK, Shih WJ, De Cani JS. Group sequential designs using a family of
+#' type I error probability spending functions. \emph{Stat Med}.
+#' 1990;9(12):1439-1445.
+#'
 #' @return \code{ssr_result} 对象，包含边界信息。
 #'
 #' @examples
-#' # O'Brien-Fleming 边界：2次分析（50% + 100%）
+#' # O'Brien-Fleming 边界：2次分析（50\% + 100\%）
 #' result <- ssr_group_sequential(
 #'   information_times = c(0.5, 1.0),
 #'   alpha = 0.025,

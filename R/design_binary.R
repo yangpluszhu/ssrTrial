@@ -22,10 +22,18 @@
 #'
 #' 当使用风险比或优势比尺度时，内部将转换为对应的风险差进行计算。
 #'
+#' @references
+#' Fleiss JL, Levin B, Paik MC. \emph{Statistical Methods for Rates and Proportions}.
+#' 3rd ed. Hoboken, NJ: Wiley; 2003.
+#'
+#' Farrington CP, Manning G. Test statistics and sample size formulae for
+#' comparative binomial trials with null hypothesis of non-zero risk difference
+#' or non-unity relative risk. \emph{Stat Med}. 1990;9(12):1447-1454.
+#'
 #' @return \code{ssr_design} 对象，包含设计参数和计算结果。
 #'
 #' @examples
-#' # 优效性：对照组治愈率70%，试验组82%
+#' # 优效性：对照组治愈率70\%，试验组82\%
 #' design <- ssr_design_binary(
 #'   p_control = 0.70, p_treatment = 0.82,
 #'   power = 0.9

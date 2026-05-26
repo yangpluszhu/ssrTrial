@@ -2,8 +2,6 @@
 #' @description 定义 ssrTrial 包的统一输出对象类 \code{ssr_result}，
 #'   以及对应的 \code{print}、\code{summary} 方法。
 #' @name ssr_result
-#' @aliases print.ssr_result summary.ssr_result
-#' @exportClass ssr_result
 NULL
 
 #' 创建 ssr_result 对象
@@ -201,7 +199,7 @@ print.ssr_result <- function(x, ...) {
 #' @title ssr_result 的详细摘要
 #' @description 输出样本量再估计的详细分析报告，包括所有参数、计算过程和敏感性分析。
 #' @param object ssr_result 对象
-#' @param ... 额要参数（忽略）
+#' @param ... 额外参数（忽略）
 #' @return 无返回值，打印到控制台
 #' @export
 #' @examples
@@ -233,6 +231,7 @@ summary.ssr_result <- function(object, ...) {
   invisible(x)
 }
 
-#' Null 合并操作符
+#' @title Null 合并操作符
+#' @name null_coalesce
 #' @keywords internal
 `%||%` <- function(x, y) if (is.null(x)) y else x

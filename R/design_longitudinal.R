@@ -27,6 +27,15 @@
 #' MMRM 模型下有效样本量受访视间相关性和缺失模式影响。简化近似：
 #' \deqn{n_{MMRM} \approx n_{ANCOVA} \times \frac{1}{\text{efficiency factor}}}
 #'
+#' @references
+#' Mallinckrodt CH, Lane PW, Schnell D, Peng Y, Mancuso JP. Recommendations for
+#' the primary analysis of continuous endpoints in longitudinal clinical trials.
+#' \emph{Drug Inf J}. 2008;42(4):303-319.
+#'
+#' Lu K, Luo X, Chen PY. Sample size estimation for repeated measures analysis in
+#' randomized clinical trials with missing data. \emph{Int J Biostat}.
+#' 2008;4(1):Article 9.
+#'
 #' @return \code{ssr_design} 对象。
 #'
 #' @examples

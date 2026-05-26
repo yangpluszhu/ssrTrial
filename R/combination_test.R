@@ -23,6 +23,13 @@
 #' 该方法的核心优势：即使在中期根据 \eqn{p_1} 或治疗效应调整了样本量，
 #' 只要组合规则预先规定，仍可控制 I 类错误率。
 #'
+#' @references
+#' Lehmacher W, Wassmer G. Adaptive sample size calculations in group sequential
+#' trials. \emph{Biometrics}. 1999;55(4):1286-1290.
+#'
+#' Bauer P, Kohne K. Evaluation of experiments with adaptive interim analyses.
+#' \emph{Biometrics}. 1994;50(4):1029-1041.
+#'
 #' @return \code{ssr_result} 对象。
 #'
 #' @examples

@@ -27,6 +27,10 @@
 #' \deqn{T_{per group} = T_{Poisson} \times (1 + \lambda / \theta)}
 #' 其中 theta 为负二项的 size 参数。
 #'
+#' @references
+#' Zhu H, Lakkis H. Sample size calculation for comparing two negative binomial
+#' rates. \emph{Stat Med}. 2014;33(3):376-387.
+#'
 #' @return \code{ssr_design} 对象。
 #'
 #' @examples

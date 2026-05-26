@@ -11,6 +11,7 @@
 #'     \item{"bounds"}{组序贯边界图}
 #'   }
 #' @param ... 额外参数传递给底层绘图函数。
+#' @importFrom graphics plot legend text lines abline points rect axis box
 #'
 #' @return 图形对象（ggplot 或 base R）。
 #'
@@ -19,7 +20,9 @@
 #' result <- ssr_blinded_continuous(design, sigma_interim = 15)
 #'
 #' # 方差敏感性图
+#' \dontrun{
 #' plot(result, type = "variance_sensitivity")
+#' }
 #'
 #' @export
 plot.ssr_result <- function(x, type = "cp_curve", ...) {

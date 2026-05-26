@@ -24,6 +24,10 @@
 #'
 #' 若分数越低越好，则 PS > 0.5 表示试验组更优。
 #'
+#' @references
+#' Whitehead J. Sample size calculations for ordered categorical data.
+#' \emph{Stat Med}. 1993;12(24):2257-2271.
+#'
 #' @return \code{ssr_design} 对象。
 #'
 #' @examples

@@ -17,6 +17,7 @@
 #'     \item{"observed"}{使用中期观察效应量}
 #'   }
 #' @param sigma 标准差（连续终点用）。
+#' @param hr_interim 中期观察到的风险比（生存终点用）。
 #' @param hr_future 未来风险比假设（生存终点用）。
 #' @param d_final 计划最终事件数（生存终点用）。
 #' @param d_interim 中期事件数（生存终点用）。
@@ -38,10 +39,17 @@
 #' \deqn{Z_{final} \approx \sqrt{t} \cdot Z_1 + \sqrt{1-t} \cdot Z_2}
 #' 其中 \eqn{t} 为信息比例，\eqn{Z_2} 的期望取决于未来效应假设。
 #'
+#' @references
+#' Lan KKG, Simon R, Halperin M. Stochastically curtailed tests in long-term
+#' clinical trials. \emph{Commun Stat C Seq Anal}. 1982;1(3):207-219.
+#'
+#' Proschan MA, Hunsberger SA. Designed extension of studies based on conditional
+#' power. \emph{Biometrics}. 1995;51(4):1315-1324.
+#'
 #' @return \code{ssr_result} 对象，包含条件把握度。
 #'
 #' @examples
-#' # 连续终点：中期Z=1.8，信息比例50%
+#' # 连续终点：中期Z=1.8，信息比例50\%
 #' result <- ssr_conditional_power(
 #'   endpoint = "continuous",
 #'   z_interim = 1.8, information_frac = 0.5,

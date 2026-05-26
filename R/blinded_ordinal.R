@@ -16,6 +16,10 @@
 #' 假设原设计效应量（如共同优势比或等级分布移动模式）保持不变，
 #' 结合更新后的总体分布，通过模拟重新估计所需样本量。
 #'
+#' @references
+#' Whitehead J. Sample size calculations for ordered categorical data.
+#' \emph{Stat Med}. 1993;12(24):2257-2271.
+#'
 #' @return \code{ssr_result} 对象。
 #'
 #' @examples

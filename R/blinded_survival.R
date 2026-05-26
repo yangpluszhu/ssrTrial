@@ -23,6 +23,10 @@
 #' - 延长随访时间
 #' - 推迟最终分析时间
 #'
+#' @references
+#' Mehta C, Gao P, Bhatt DL, et al. Optimizing Trial Design.
+#' \emph{Circulation}. 2009;119(4):597-605.
+#'
 #' @return \code{ssr_result} 对象。
 #'
 #' @examples

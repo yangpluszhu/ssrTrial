@@ -34,6 +34,11 @@
 #' - 条件错误率方法
 #' - 或通过充分模拟校准临界值
 #'
+#' @references
+#' Mehta CR, Pocock SJ. Adaptive increase in sample size when interim results
+#' are promising: a practical guide with examples. \emph{Stat Med}.
+#' 2011;30(28):3267-3284.
+#'
 #' @return \code{ssr_result} 对象。
 #'
 #' @examples

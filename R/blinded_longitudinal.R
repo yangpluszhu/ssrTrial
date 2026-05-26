@@ -18,6 +18,11 @@
 #' 对于 MMRM 模型，还需更新相关结构和缺失模式。
 #' 对纵向终点，缺失时间点分布比总体缺失率更重要。
 #'
+#' @references
+#' Mallinckrodt CH, Lane PW, Schnell D, Peng Y, Mancuso JP. Recommendations for
+#' the primary analysis of continuous endpoints in longitudinal clinical trials.
+#' \emph{Drug Inf J}. 2008;42(4):303-319.
+#'
 #' @return \code{ssr_result} 对象。
 #'
 #' @examples
@@ -26,7 +31,7 @@
 #'   baseline_r2 = 0.3, power = 0.9
 #' )
 #'
-#' # 中期残差标准差为 7.5，脱落率为 18%
+#' # 中期残差标准差为 7.5，脱落率为 18\%
 #' result <- ssr_blinded_longitudinal(design,
 #'   sigma_resid_interim = 7.5,
 #'   dropout_rate_interim = 0.18

@@ -439,12 +439,41 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 ## References
 
-- Proschan MA, Hunsberger SA. *Designed extension of studies based on conditional power.* Biometrics. 1995;51(4):1315-1324.
-- Mehta C, Gao P, Bhatt DL, et al. *Optimizing trial design: sequential, adaptive, and enrichment strategies.* Circulation. 2009;119(4):597-605.
-- Bretz F, Koenig F, Brannath W, Glimm E, Posch M. *Adaptive designs for confirmatory clinical trials.* Stat Med. 2009;28(8):1181-1217.
+### Core adaptive design methods
+
 - Bauer P, Kieser M. *Combining different phases in the development of medical treatments within a single trial.* Stat Med. 1999;18(14):1833-1848.
+- Bauer P, Kohne K. *Evaluation of experiments with adaptive interim analyses.* Biometrics. 1994;50(4):1029-1041.
+- Bretz F, Koenig F, Brannath W, Glimm E, Posch M. *Adaptive designs for confirmatory clinical trials.* Stat Med. 2009;28(8):1181-1217.
+- Chen YHJ, DeMets DL, Lan KKG. *Increasing the sample size when the unblinded interim result is promising.* Stat Med. 2004;23(7):1023-1038.
+- Lan KKG, Simon R, Halperin M. *Stochastically curtailed tests in long-term clinical trials.* Commun Stat C Seq Anal. 1982;1(3):207-219.
 - Lehmacher W, Wassmer G. *Adaptive sample size calculations in group sequential trials.* Biometrics. 1999;55(4):1286-1290.
-- ICH E9(R1). *Addendum on estimands and sensitivity analysis in clinical trials.* 2019.
-- ICH E20. *Adaptive designs for clinical trials.* (Draft).
-- FDA. *Adaptive Designs for Medical Device Clinical Studies.* Guidance for Industry. 2016.
-- FDA. *Interacting with the FDA on Complex Innovative Trial Designs for Drugs and Biological Products.* Guidance for Industry. 2024.
+- Mehta C, Gao P, Bhatt DL, et al. *Optimizing Trial Design.* Circulation. 2009;119(4):597-605.
+- Mehta CR, Pocock SJ. *Adaptive increase in sample size when interim results are promising: a practical guide with examples.* Stat Med. 2011;30(28):3267-3284.
+- Müller HH, Schäfer H. *Adaptive group sequential designs for clinical trials: combining the advantages of adaptive and of classical group sequential approaches.* Biometrics. 2001;57(3):886-891.
+- O'Brien PC, Fleming TR. *A multiple testing procedure for clinical trials.* Biometrics. 1979;35(3):549-556.
+- Posch M, Bauer P. *Adaptive two stage designs and the conditional error function.* Biometrical Journal. 1999;41(6):689-696.
+- Proschan MA, Hunsberger SA. *Designed extension of studies based on conditional power.* Biometrics. 1995;51(4):1315-1324.
+- Lan KKG, DeMets DL. *Discrete sequential boundaries for clinical trials.* Biometrika. 1983;70(3):659-663.
+- Hwang IK, Shih WJ, De Cani JS. *Group sequential designs using a family of type I error probability spending functions.* Stat Med. 1990;9(12):1439-1445.
+
+### Endpoint-specific design and re-estimation
+
+- Farrington CP, Manning G. *Test statistics and sample size formulae for comparative binomial trials with null hypothesis of non-zero risk difference or non-unity relative risk.* Stat Med. 1990;9(12):1447-1454.
+- Fleiss JL, Levin B, Paik MC. *Statistical Methods for Rates and Proportions.* 3rd ed. Hoboken, NJ: Wiley; 2003.
+- Friedman LM, Furberg CD, DeMets DL, Reboussin DM, Granger CB. *Fundamentals of Clinical Trials.* 5th ed. Cham: Springer; 2015.
+- Friede T, Kieser M. *Sample size recalculation for binary data in internal pilot study designs.* Pharm Stat. 2004;3(4):269-279.
+- Friede T, Kieser M. *Sample size recalculation in internal pilot study designs: a review.* Biometrical Journal. 2006;48(4):537-555.
+- Lu K, Luo X, Chen PY. *Sample size estimation for repeated measures analysis in randomized clinical trials with missing data.* Int J Biostat. 2008;4(1):Article 9.
+- Mallinckrodt CH, Lane PW, Schnell D, Peng Y, Mancuso JP. *Recommendations for the primary analysis of continuous endpoints in longitudinal clinical trials.* Drug Inf J. 2008;42(4):303-319.
+- Schoenfeld DA. *Sample-size formula for the proportional-hazards regression model.* Biometrics. 1983;39(2):499-503.
+- Freedman LS. *Tables of the number of patients required in clinical trials using the logrank test.* Stat Med. 1982;1(2):121-129.
+- Whitehead J. *Sample size calculations for ordered categorical data.* Stat Med. 1993;12(24):2257-2271.
+- Zhu H, Lakkis H. *Sample size calculation for comparing two negative binomial rates.* Stat Med. 2014;33(3):376-387.
+
+### Regulatory guidance
+
+- International Council for Harmonisation. *Addendum on estimands and sensitivity analysis in clinical trials to the guideline on statistical principles for clinical trials E9(R1).* 2019.
+- International Council for Harmonisation. *ICH E20: Adaptive Designs for Clinical Trials.* Draft guideline. 2025.
+- U.S. Food and Drug Administration. *Adaptive Design Clinical Trials for Drugs and Biologics: Guidance for Industry.* 2019.
+- U.S. Food and Drug Administration. *Adaptive Designs for Medical Device Clinical Studies: Guidance for Industry and Food and Drug Administration Staff.* 2016.
+- U.S. Food and Drug Administration. *Interacting with the FDA on Complex Innovative Trial Designs for Drugs and Biological Products: Guidance for Industry.* 2020.

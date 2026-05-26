@@ -1,8 +1,3 @@
-#' @title 工具函数
-#' @description ssrTrial 包的内部工具函数，提供常用的统计计算和输入验证。
-#' @keywords internal
-#' @noRd
-
 # ============================================================================
 # 统计工具函数
 # ============================================================================
@@ -11,6 +6,8 @@
 #' @param alpha 显著性水平，默认 0.05
 #' @param two.sided 逻辑值，是否双侧检验，默认 TRUE
 #' @return Z 临界值
+#' @importFrom stats qnorm pnorm pchisq qchisq rnorm rbinom sd coef vcov wilcox.test
+#' @importFrom utils packageVersion
 #' @keywords internal
 z_alpha <- function(alpha = 0.05, two.sided = TRUE) {
   if (alpha <= 0 || alpha >= 1) stop("alpha 必须在 (0, 1) 之间")

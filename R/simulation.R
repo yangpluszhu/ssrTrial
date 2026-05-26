@@ -26,6 +26,13 @@
 #'   \item{prob_early_success}{提前成功概率}
 #' }
 #'
+#' @references
+#' Chen YHJ, DeMets DL, Lan KKG. Increasing the sample size when the unblinded
+#' interim result is promising. \emph{Stat Med}. 2004;23(7):1023-1038.
+#'
+#' U.S. Food and Drug Administration. \emph{Adaptive Design Clinical Trials for
+#' Drugs and Biologics: Guidance for Industry}. 2019.
+#'
 #' @return 列表，每个场景对应一个结果表。
 #'
 #' @examples

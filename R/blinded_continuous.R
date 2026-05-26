@@ -4,7 +4,7 @@
 #'
 #' @param design 由 \code{ssr_design_continuous()} 创建的设计对象。
 #' @param sigma_interim 中期盲态估计的总体标准差。
-#' @param n_interim 中期已入组的总样本量（两组合计）。默认使用设计样本量的50%。
+#' @param n_interim 中期已入组的总样本量（两组合计）。默认使用设计样本量的50\%。
 #' @param delta_alternative 备择假设下的预期均值差。若为 NULL，使用设计中的 delta。
 #'   通常不建议在盲态SSR中修改此值。
 #' @param n_max 每组最大允许样本量。若为 NULL，使用设计中的 n_max。
@@ -16,6 +16,10 @@
 #'
 #' 此方法不使用组间均值差信息，通常不显著影响 I 类错误率。
 #' 但如果治疗效应本身会影响方差，完全盲态估计可能有轻微偏差。
+#'
+#' @references
+#' Friede T, Kieser M. Sample size recalculation in internal pilot study
+#' designs: a review. \emph{Biometrical Journal}. 2006;48(4):537-555.
 #'
 #' @return \code{ssr_result} 对象，包含以下主要结果：
 #' \describe{

@@ -26,6 +26,13 @@
 #' \deqn{N = D / P(\text{event})}
 #' 其中事件概率由入组分布、生存分布和删失分布共同决定。
 #'
+#' @references
+#' Schoenfeld DA. Sample-size formula for the proportional-hazards regression
+#' model. \emph{Biometrics}. 1983;39(2):499-503.
+#'
+#' Freedman LS. Tables of the number of patients required in clinical trials
+#' using the logrank test. \emph{Stat Med}. 1982;1(2):121-129.
+#'
 #' @return \code{ssr_design} 对象。
 #'
 #' @examples

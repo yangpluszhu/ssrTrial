@@ -25,6 +25,14 @@
 #' - 修改分析时间
 #' - 改变统计检验方法
 #'
+#' @references
+#' Müller HH, Schäfer H. Adaptive group sequential designs for clinical trials:
+#' combining the advantages of adaptive and of classical group sequential
+#' approaches. \emph{Biometrics}. 2001;57(3):886-891.
+#'
+#' Posch M, Bauer P. Adaptive two stage designs and the conditional error
+#' function. \emph{Biometrical Journal}. 1999;41(6):689-696.
+#'
 #' @return \code{ssr_result} 对象。
 #'
 #' @examples

@@ -25,6 +25,10 @@
 #'   {(\Delta - M)^2} \left(\frac{1}{r_1} + \frac{1}{r_2}\right)}
 #' 其中 \eqn{M} 为非劣效界值。
 #'
+#' @references
+#' Friedman LM, Furberg CD, DeMets DL, Reboussin DM, Granger CB.
+#' \emph{Fundamentals of Clinical Trials}. 5th ed. Cham: Springer; 2015.
+#'
 #' @return 一个 \code{ssr_design} 对象（列表），包含以下元素：
 #' \describe{
 #'   \item{endpoint}{终点类型，\code{"continuous"}}
@@ -44,7 +48,7 @@
 #' }
 #'
 #' @examples
-#' # 优效性设计：预期均值差5，标准差12，90%把握度
+#' # 优效性设计：预期均值差5，标准差12，90\%把握度
 #' design1 <- ssr_design_continuous(delta = 5, sigma = 12, power = 0.9)
 #' design1
 #'
